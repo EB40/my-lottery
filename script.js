@@ -9,7 +9,7 @@ function getBallColor(num) {
     if (colorMap.red.includes(num)) return 'var(--red)';
     if (colorMap.blue.includes(num)) return 'var(--blue)';
     if (colorMap.green.includes(num)) return 'var(--green)';
-    return '#ccc'; // 預設色
+    return '#ccc'; 
 }
 
 function startDraw() {
@@ -25,7 +25,6 @@ function startDraw() {
     let balls = [];
     for (let i = 1; i <= 49; i++) balls.push(i);
     
-    // 洗牌
     for (let i = balls.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [balls[i], balls[j]] = [balls[j], balls[i]];
@@ -37,11 +36,20 @@ function startDraw() {
     const interval = setInterval(() => {
         if (count < maxBalls) {
             const ballNum = balls[count];
-            const ballDiv = document.createElement('div');
-            ballDiv.className = 'ball';
-            ballDiv.style.backgroundColor = getBallColor(ballNum);
-            ballDiv.innerText = ballNum;
-            ballContainer.appendChild(ballDiv);
+            
+            // 創建外層彩色環
+            const ringDiv = document.createElement('div');
+            ringDiv.className = 'ball-ring';
+            ringDiv.style.backgroundColor = getBallColor(ballNum);
+            
+            // 創建內層白色底
+            const innerDiv = document.createElement('div');
+            innerDiv.className = 'ball-inner';
+            innerDiv.innerText = ballNum;
+            
+            // 組合在一起
+            ringDiv.appendChild(innerDiv);
+            ballContainer.appendChild(ringDiv);
             
             statusText.innerText = `開出第 ${count + 1} 顆球...`;
             count++;
@@ -62,12 +70,10 @@ function finishDraw(winningNumbers, status, historyList, btn) {
     const historyItem = document.createElement('div');
     historyItem.className = 'history-item';
     
-    // 建立時間標籤
     const timeTag = document.createElement('span');
     timeTag.style.cssText = "font-size:0.8rem; color:#ccc; margin-right:10px;";
     timeTag.innerText = `[${timeStr}]`;
     
-    // 建立球容器
     const ballsContainer = document.createElement('div');
     ballsContainer.className = 'history-balls';
     
