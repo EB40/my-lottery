@@ -1,20 +1,15 @@
 function startDraw() {
     const ballContainer = document.getElementById('ball-container');
     const statusText = document.getElementById('status-text');
-    const winAmountDisplay = document.getElementById('win-amount');
-    const summaryText = document.getElementById('summary-text');
-    const betInput = document.getElementById('bet-amount');
+    const historyList = document.getElementById('history-list');
     const drawBtn = document.getElementById('draw-btn');
 
     // 重置狀態
     ballContainer.innerHTML = '';
     statusText.innerText = "正在攪動機籠...";
-    winAmountDisplay.innerText = "0";
-    summaryText.innerText = "等待開獎...";
     drawBtn.disabled = true;
 
     let balls = [];
-    // 生成 1-49 的號碼
     for (let i = 1; i <= 49; i++) balls.push(i);
     
     // 洗牌演算法
@@ -40,26 +35,26 @@ function startDraw() {
             count++;
         } else {
             clearInterval(interval);
-            finishDraw(betInput.value, statusText, winAmountDisplay, summaryText, drawBtn);
+            finishDraw(balls.slice(0, 6), statusText, historyList, drawBtn);
         }
-    }, 800); // 每 0.8 秒出一顆球
+    }, 800);
 }
 
-function finishDraw(bet, status, winDisplay, summary, btn) {
+function finishDraw(winningNumbers, status, historyList, btn) {
     status.innerText = "開獎完成！";
     
-    // 簡單的中獎邏輯：模擬機率中獎 (例如 20% 中獎機率)
-    const isWin = Math.random() < 0.2; 
-    if (isWin) {
-        const prize = bet * 10;
-        winDisplay.innerText = `+$${prize}`;
-        summary.innerText = "恭喜中獎！🎉";
-        status.style.color = "#ffd700";
-    } else {
-        winDisplay.innerText = "$0";
-        summary.innerText = "下次再試吧。";
-        status.style.color = "white";
-    }
+    // 加入號碼記錄
+    const now = new Date();
+    const timeStr = now.getHours().toString().padStart(2, '0') + ":" + 
+                     now.getMinutes().toString().padStart(2, '0') + ":" + 
+                     now.getSeconds().toString().padStart(2, '0');
+    
+    const historyItem = document.createElement('div');
+    historyItem.className = 'history-item';
+    historyItem.innerText = `[${timeStr}] ${winningNumbers.join(', ')}`;
+    
+    // 將最新的記錄放在最上面
+    historyList.insertBefore(historyItem, historyList.firstChild);
 
     btn.disabled = false;
 }
