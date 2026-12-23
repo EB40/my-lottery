@@ -1,16 +1,14 @@
 :root {
-    /* 使用更接近圖片的馬會標準色 */
-    --red: #D91E18;       /* 紅球 */
-    --blue: #004B9C;      /* 藍球 */
-    --green: #007A33;     /* 綠球 */
+    --red: #D91E18;       /* 紅環 */
+    --blue: #004B9C;      /* 藍環 */
+    --green: #007A33;     /* 綠環 */
     --gold: #FFD700;
-    --bg-dark: #1a1a1a;
 }
 
 body {
     margin: 0;
     padding: 0;
-    background-color: var(--bg-dark);
+    background-color: #1a1a1a;
     font-family: 'Microsoft JhengHei', sans-serif;
     display: flex;
     justify-content: center;
@@ -21,22 +19,20 @@ body {
 .container {
     width: 95%;
     max-width: 400px;
-    background: #8B0000; /* 深紅背景 */
+    background: #8B0000;
     padding: 20px;
     border-radius: 20px;
     border: 4px solid var(--gold);
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
 }
 
-h1 { color: var(--gold); margin-bottom: 20px; font-size: 1.8rem; }
+h1 { color: var(--gold); margin-bottom: 20px; }
 
 .display-area {
     background: #000;
     height: 200px;
     border-radius: 15px;
     margin-bottom: 30px;
-    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -49,27 +45,39 @@ h1 { color: var(--gold); margin-bottom: 20px; font-size: 1.8rem; }
     width: 90%;
 }
 
-/* 優化後的球體樣式：帶有立體感 */
-.ball {
-    width: 48px;
-    height: 48px;
+/* 球體外環（彩色部分） */
+.ball-ring {
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
     margin: 6px;
     display: flex;
     justify-content: center;
     align-items: center;
+    /* 添加立體感的陰影 */
+    box-shadow: inset 3px 3px 8px rgba(255,255,255,0.4), 
+                inset -3px -3px 8px rgba(0,0,0,0.3);
+    animation: popIn 0.4s ease-out;
+}
+
+/* 球體內部（白色底、黑色字） */
+.ball-inner {
+    width: 40px;
+    height: 40px;
+    background-color: #ffffff; /* 白色背景 */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.3rem;
     font-weight: bold;
-    font-size: 1.2rem;
-    color: white;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
-    /* 給球體加個內部的立體高光 */
-    box-shadow: inset -3px -5px 8px rgba(0,0,0,0.5), inset 3px 3px 6px rgba(255,255,255,0.4);
-    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: #000000; /* 黑色字體 */
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
 }
 
 @keyframes popIn {
-    0% { transform: scale(0) rotate(-180deg); }
-    100% { transform: scale(1) rotate(0); }
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
 }
 
 .control-panel button {
@@ -81,12 +89,11 @@ h1 { color: var(--gold); margin-bottom: 20px; font-size: 1.8rem; }
     border-radius: 50px;
     cursor: pointer;
     font-weight: bold;
-    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
 }
 
 .history-area {
     text-align: left;
-    background: rgba(0,0,0,0.2);
+    background: rgba(0,0,0,0.3);
     padding: 15px;
     border-radius: 10px;
     max-height: 200px;
@@ -112,7 +119,7 @@ h1 { color: var(--gold); margin-bottom: 20px; font-size: 1.8rem; }
     gap: 4px;
 }
 
-/* 歷史記錄的小球 */
+/* 記錄區的小球樣式 */
 .history-ball {
     width: 26px;
     height: 26px;
@@ -122,5 +129,4 @@ h1 { color: var(--gold); margin-bottom: 20px; font-size: 1.8rem; }
     align-items: center;
     font-size: 0.8rem;
     color: white;
-    box-shadow: inset -1px -2px 4px rgba(0,0,0,0.4);
 }
