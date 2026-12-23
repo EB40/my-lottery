@@ -16,16 +16,14 @@
         </div>
 
         <div class="control-panel">
-            <div class="input-group">
-                <label>投注金額 ($):</label>
-                <input type="number" id="bet-amount" value="100" min="10">
-            </div>
             <button id="draw-btn" onclick="startDraw()">開始抽獎</button>
         </div>
 
-        <div class="result-area" id="result-area">
-            <p>中獎金額: <span id="win-amount">0</span></p>
-            <p>總結: <span id="summary-text">等待開獎...</span></p>
+        <div class="history-area">
+            <h3>號碼記錄</h3>
+            <div id="history-list">
+                <!-- 歷史紀錄將顯示在這裡 -->
+            </div>
         </div>
     </div>
 
