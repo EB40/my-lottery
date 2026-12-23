@@ -1,14 +1,15 @@
-// 定義號碼與顏色的對應關係 (您可以根據需求調整這些數字)
+// 嚴格按照您的附圖定義號碼顏色
 const colorMap = {
-    red: [7, 12, 18, 23, 29, 34, 35, 40, 44, 45],
-    blue: [1, 3, 6, 14, 15, 20, 22, 26, 31, 38, 41, 47, 49],
-    green: [] // 其餘號碼自動歸類為綠色
+    red: [1, 2, 7, 8, 12, 13, 18, 19, 23, 24, 29, 30, 34, 35, 40, 45, 46],
+    blue: [3, 4, 9, 10, 14, 15, 20, 25, 26, 31, 36, 37, 41, 42, 47, 48],
+    green: [5, 6, 11, 16, 17, 21, 22, 27, 28, 32, 33, 38, 39, 43, 44, 49]
 };
 
 function getBallColor(num) {
     if (colorMap.red.includes(num)) return 'var(--red)';
     if (colorMap.blue.includes(num)) return 'var(--blue)';
-    return 'var(--green)';
+    if (colorMap.green.includes(num)) return 'var(--green)';
+    return '#ccc'; // 預設色
 }
 
 function startDraw() {
@@ -24,7 +25,7 @@ function startDraw() {
     let balls = [];
     for (let i = 1; i <= 49; i++) balls.push(i);
     
-    // 洗牌演算法
+    // 洗牌
     for (let i = balls.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [balls[i], balls[j]] = [balls[j], balls[i]];
@@ -32,12 +33,12 @@ function startDraw() {
 
     let count = 0;
     const maxBalls = 6;
+    
     const interval = setInterval(() => {
         if (count < maxBalls) {
             const ballNum = balls[count];
             const ballDiv = document.createElement('div');
             ballDiv.className = 'ball';
-            // 套用馬會顏色邏輯
             ballDiv.style.backgroundColor = getBallColor(ballNum);
             ballDiv.innerText = ballNum;
             ballContainer.appendChild(ballDiv);
@@ -55,15 +56,18 @@ function finishDraw(winningNumbers, status, historyList, btn) {
     status.innerText = "開獎完成！";
     
     const now = new Date();
-    const timeStr = now.getHours().toString().padStart(2, '0') + ":" + 
-                     now.getMinutes().toString().padStart(2, '0') + ":" + 
-                     now.getSeconds().toString().padStart(2, '0');
+    const timeStr = [now.getHours(), now.getMinutes(), now.getSeconds()]
+                   .map(n => n.toString().padStart(2, '0')).join(':');
     
-    // 創建歷史紀錄項
     const historyItem = document.createElement('div');
     historyItem.className = 'history-item';
     
-    // 建立球的容器
+    // 建立時間標籤
+    const timeTag = document.createElement('span');
+    timeTag.style.cssText = "font-size:0.8rem; color:#ccc; margin-right:10px;";
+    timeTag.innerText = `[${timeStr}]`;
+    
+    // 建立球容器
     const ballsContainer = document.createElement('div');
     ballsContainer.className = 'history-balls';
     
@@ -75,11 +79,9 @@ function finishDraw(winningNumbers, status, historyList, btn) {
         ballsContainer.appendChild(ball);
     });
 
-    // 組裝整個記錄行：[時間] [球1, 球2...]
-    historyItem.innerHTML = `<span style="font-size:0.8rem; color:#ccc;">[${timeStr}]</span>`;
+    historyItem.appendChild(timeTag);
     historyItem.appendChild(ballsContainer);
     
     historyList.insertBefore(historyItem, historyList.firstChild);
-
     btn.disabled = false;
 }
