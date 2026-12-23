@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>經典六合彩抽獎機</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎊 六合彩模擬抽獎 🎊</h1>
+        
+        <div class="display-area">
+            <div id="ball-container"></div>
+            <div id="status-text">準備開獎...</div>
+        </div>
+
+        <div class="control-panel">
+            <div class="input-group">
+                <label>投注金額 ($):</label>
+                <input type="number" id="bet-amount" value="100" min="10">
+            </div>
+            <button id="draw-btn" onclick="startDraw()">開始抽獎</button>
+        </div>
+
+        <div class="result-area" id="result-area">
+            <p>中獎金額: <span id="win-amount">0</span></p>
+            <p>總結: <span id="summary-text">等待開獎...</span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
